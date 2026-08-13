@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pizzaria Burrata - A Autêntica Pizza Artesanal</title>
   <style>
-    /* RESET & ESTILOS GERAIS */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -18,8 +17,6 @@
       color: #333;
       line-height: 1.6;
     }
-
-    /* CABEÇALHO */
     header {
       background-color: #2b1704;
       color: #fff;
@@ -40,8 +37,6 @@
     .logo span {
       color: #f4a261;
     }
-
-    /* BANNER PRINCIPAL (HERO) */
     .hero {
       background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
                   url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200') center/cover no-repeat;
@@ -62,8 +57,6 @@
       margin: 0 auto 30px auto;
       color: #f4a261;
     }
-
-    /* BOTÕES DA SEÇÃO HERO */
     .btn-hero {
       display: inline-block;
       padding: 14px 28px;
@@ -94,8 +87,6 @@
       background-color: white;
       color: #2b1704;
     }
-
-    /* CONTAINER PRINCIPAL */
     .container {
       max-width: 1000px;
       margin: 40px auto;
@@ -108,8 +99,6 @@
       color: #2b1704;
       margin-bottom: 25px;
     }
-
-    /* SISTEMA DE ABAS / BOTÕES SEM JAVASCRIPT */
     .categoria-radio {
       display: none;
     }
@@ -136,8 +125,6 @@
     .btn-aba:hover {
       background-color: #dee2e6;
     }
-
-    /* ESTILO DAS SEÇÕES DE CONTEÚDO DA CATEGORIA */
     .conteudo-categoria {
       display: none;
       background-color: white;
@@ -146,8 +133,6 @@
       box-shadow: 0 5px 15px rgba(0,0,0,0.05);
       border-left: 5px solid #e63946;
     }
-
-    /* REGRAS CSS :checked PARA MOSTRAR A ABA SELECIONADA */
     #tab-tradicionais:checked ~ .botoes-categoria label[for="tab-tradicionais"],
     #tab-especiais:checked ~ .botoes-categoria label[for="tab-especiais"],
     #tab-doces:checked ~ .botoes-categoria label[for="tab-doces"] {
@@ -162,7 +147,6 @@
       display: block;
     }
 
-    /* GRID DO CARDÁPIO */
     .grid-cardapio {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -184,7 +168,7 @@
     }
 
     .card-pizza img {
-      display: none; /* Imagens removidas */
+      display: none; 
     }
 
     .card-corpo {
@@ -209,7 +193,6 @@
       color: #666;
     }
 
-    /* SEÇÃO EXPLICATIVA (SOBRE NÓS) */
     .secao-explicativa {
       background-color: #fff8f0;
       padding: 40px;
