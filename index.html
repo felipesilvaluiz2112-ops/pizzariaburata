@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzaria Burrata - A Autêntica Pizza Artesanal</title>
+  <style>
+    /* RESET & ESTILOS GERAIS */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #fcf9f2;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* CABEÇALHO */
+    header {
+      background-color: #2b1704;
+      color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #e63946;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #f4a261;
+    }
+
+    /* BANNER PRINCIPAL (HERO) */
+    .hero {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                  url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1200') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 600px;
+      margin: 0 auto 30px auto;
+      color: #f4a261;
+    }
+
+    /* BOTÕES DA SEÇÃO HERO */
+    .btn-hero {
+      display: inline-block;
+      padding: 14px 28px;
+      margin: 5px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primario {
+      background-color: #e63946;
+      color: white;
+    }
+
+    .btn-primario:hover {
+      background-color: #c1121f;
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secundario:hover {
+      background-color: white;
+      color: #2b1704;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .titulo-secao {
+      text-align: center;
+      font-size: 28px;
+      color: #2b1704;
+      margin-bottom: 25px;
+    }
+
+    /* SISTEMA DE ABAS / BOTÕES SEM JAVASCRIPT */
+    .categoria-radio {
+      display: none;
+    }
+
+    .botoes-categoria {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn-aba {
+      padding: 12px 24px;
+      background-color: #e9ecef;
+      color: #495057;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-aba:hover {
+      background-color: #dee2e6;
+    }
+
+    /* ESTILO DAS SEÇÕES DE CONTEÚDO DA CATEGORIA */
+    .conteudo-categoria {
+      display: none;
+      background-color: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      border-left: 5px solid #e63946;
+    }
+
+    /* REGRAS CSS :checked PARA MOSTRAR A ABA SELECIONADA */
+    #tab-tradicionais:checked ~ .botoes-categoria label[for="tab-tradicionais"],
+    #tab-especiais:checked ~ .botoes-categoria label[for="tab-especiais"],
+    #tab-doces:checked ~ .botoes-categoria label[for="tab-doces"] {
+      background-color: #e63946;
+      color: white;
+      border-color: #c1121f;
+    }
+
+    #tab-tradicionais:checked ~ #conteudo-tradicionais,
+    #tab-especiais:checked ~ #conteudo-especiais,
+    #tab-doces:checked ~ #conteudo-doces {
+      display: block;
+    }
+
+    /* GRID DO CARDÁPIO */
+    .grid-cardapio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card-pizza {
+      border: 1px solid #eee;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #fff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .card-pizza:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-pizza img {
+      display: none; /* Imagens removidas */
+    }
+
+    .card-corpo {
+      padding: 15px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .preco {
+      color: #e63946;
+    }
+
+    .descricao-pizza {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* SEÇÃO EXPLICATIVA (SOBRE NÓS) */
+    .secao-explicativa {
+      background-color: #fff8f0;
+      padding: 40px;
+      border-radius: 12px;
+      margin-top: 50px;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .texto-explicativo {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .texto-explicativo h2 {
+      color: #2b1704;
+      margin-bottom: 15px;
+    }
+
+    .texto-explicativo p {
+      margin-bottom: 12px;
+      color: #555;
+    }
+
+    /* RODAPÉ */
+    footer {
+      background-color: #2b1704;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Pizzaria <span>Burrata</span></div>
+  </header>
+
+  <section class="hero">
+    <h1>A Verdadeira Pizza Artesanal</h1>
+    <p>Massas de longa fermentação, ingredientes frescos e a autêntica Burrata italiana.</p>
+    <div>
+      <a href="#cardapio" class="btn-hero btn-primario">Ver Cardápio</a>
+      <a href="#sobre" class="btn-hero btn-secundario">Conheça Nossa História</a>
+    </div>
+  </section>
+
+  <main class="container" id="cardapio">
+    <h2 class="titulo-secao">Nosso Cardápio</h2>
+
+    <input type="radio" id="tab-tradicionais" name="categoria" class="categoria-radio">
+    <input type="radio" id="tab-especiais" name="categoria" class="categoria-radio">
+    <input type="radio" id="tab-doces" name="categoria" class="categoria-radio" checked>
+
+    <div class="botoes-categoria">
+      <label for="tab-tradicionais" class="btn-aba">🍕 Tradicionais</label>
+      <label for="tab-especiais" class="btn-aba">⭐ Especiais & Burratas</label>
+      <label for="tab-doces" class="btn-aba">🍫 Doces</label>
+    </div>
+
+    <div id="conteudo-tradicionais" class="conteudo-categoria">
+      <div class="grid-cardapio">
+        
+        <div class="card-pizza">
+          <div class="card-corpo">
+            <div class="item-header"><span>Margherita Clássica</span> <span class="preco">R$ 45,00</span></div>
+            <p class="descricao-pizza">Molho de tomate artesanal, muçarela, manjericão fresco e azeite extra virgem.</p>
+          </div>
+        </div>
+
+        <div class="card-pizza">
+          <div class="card-corpo">
+            <div class="item-header"><span>Calabresa Artesanal</span> <span class="preco">R$ 48,00</span></div>
+            <p class="descricao-pizza">Molho de tomate, muçarela, calabresa fatiada, cebola roxa e azeitonas pretas.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="conteudo-especiais" class="conteudo-categoria">
+      <div class="grid-cardapio">
+
+        <div class="card-pizza">
+          <div class="card-corpo">
+            <div class="item-header"><span>Burrata ao Pesto</span> <span class="preco">R$ 68,00</span></div>
+            <p class="descricao-pizza">Molho de tomate, burrata inteira ao centro, molho pesto caseiro e tomates-cereja confitados.</p>
+          </div>
+        </div>
+
+        <div class="card-pizza">
+          <div class="card-corpo">
+            <div class="item-header"><span>Parma & Burrata</span> <span class="preco">R$ 72,00</span></div>
+            <p class="descricao-pizza">Presunto de Parma, cremosa Burrata, rúcula fresca e xarope de balsâmico reduzido.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="conteudo-doces" class="conteudo-categoria">
+      <div class="grid-cardapio">
+
+        <div class="card-pizza">
+          <div class="card-corpo">
+            <div class="item-header"><span>Nutella Pura</span> <span class="preco">R$ 40,00</span></div>
+            <p class="descricao-pizza">Creme de avelã Nutella original distribuído generosamente sobre a nossa massa leve e crocante.</p>
+          </div>
+        </div>
+
+        <div class="card-pizza">
+          <div class="card-corpo">
+            <div class="item-header"><span>Nevasca</span> <span class="preco">R$ 44,00</span></div>
+            <p class="descricao-pizza">Base de chocolate branco cremoso, raspas de coco queimado e cobertura de leite em pó estilo nevasca.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <section class="secao-explicativa" id="sobre">
+      <div class="texto-explicativo">
+        <h2>Como Preparamos Nossas Pizzas</h2>
+        <p><strong>Fermentação Natural:</strong> Nossa massa descansa por mais de 48 horas. Esse processo garante uma pizza leve, crocante por fora, macia por dentro e de fácil digestão.</p>
+        <p><strong>A Estrela da Casa:</strong> Nossas burratas são produzidas diariamente de forma artesanal, trazendo um frescor e cremosidade inigualáveis para o seu prato.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Pizzaria Burrata - Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
